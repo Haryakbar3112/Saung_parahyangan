@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saung Parahyangan - Pemesanan Langsung</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Socket.io untuk Real-Time Connection -->
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <h1>Saung<span>Parahyangan</span></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#makanan">Makanan</a></li>
+                <li><a href="#minuman">Minuman</a></li>
+                <li class="cart-nav" onclick="toggleCart()">
+                    <a href="javascript:void(0)">🛒 Keranjang (<span id="cart-count-nav">0</span>)</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Raos Pisan Eundeur!</h2>
+        <p>Pesan hidangan Sunda favoritmu langsung dari meja atau rumah Anda melalui sistem pesanan digital kami.</p>
+        <div class="hero-buttons">
+            <a href="#makanan" class="btn">Pesan Makanan</a>
+            <a href="#minuman" class="btn btn-secondary-outline">Pesan Minuman</a>
+        </div>
+    </section>
+
+    <main class="main-layout">
+        <div class="menu-section-container">
+            <section class="menu-container" id="makanan">
+                <h3 class="menu-section-title">15 Menu Makanan Sunda Utama</h3>
+                <div class="menu-grid" id="food-container">
+                    <div class="menu-card" data-id="f1" data-name="Nasi Liwet Teuan" data-price="28000">
+                        <div class="menu-info">
+                            <h4>Nasi Liwet Teuan</h4>
+                            <p>Nasi gurih khas Sunda dengan campuran rempah sereh, salam, dan ikan asin peda.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 28.000</span>
+                                <button class="btn-add" onclick="addToCart('f1', 'Nasi Liwet Teuan', 28000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f2" data-name="Nasi Timbel Komplit" data-price="42000">
+                        <div class="menu-info">
+                            <h4>Nasi Timbel Komplit</h4>
+                            <p>Nasi hangat dibungkus daun pisang, disajikan dengan ayam goreng, tahu, tempe, lalapan, dan sambal.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 42.000</span>
+                                <button class="btn-add" onclick="addToCart('f2', 'Nasi Timbel Komplit', 42000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f3" data-name="Karedok" data-price="22000">
+                        <div class="menu-info">
+                            <h4>Karedok</h4>
+                            <p>Sayuran mentah segar disiram bumbu kacang kencur yang kental dan gurih.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 22.000</span>
+                                <button class="btn-add" onclick="addToCart('f3', 'Karedok', 22000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f4" data-name="Gurame Bakar Cobek" data-price="85000">
+                        <div class="menu-info">
+                            <h4>Gurame Bakar Cobek</h4>
+                            <p>Ikan gurame segar dibakar bumbu kecap tradisional dengan siraman sambal cobek jahe pedas.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 85.000</span>
+                                <button class="btn-add" onclick="addToCart('f4', 'Gurame Bakar Cobek', 85000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f5" data-name="Ayam Bakar Bekakak" data-price="95000">
+                        <div class="menu-info">
+                            <h4>Ayam Bakar Bekakak</h4>
+                            <p>Ayam utuh yang dibakar dengan bumbu kuning manis gurih khas parahyangan (porsi sharing).</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 95.000</span>
+                                <button class="btn-add" onclick="addToCart('f5', 'Ayam Bakar Bekakak', 95000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f6" data-name="Pepes Ikan Mas" data-price="30000">
+                        <div class="menu-info">
+                            <h4>Pepes Ikan Mas</h4>
+                            <p>Ikan mas berbumbu rempah lengkap yang dikukus di dalam bungkus daun pisang empuk.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 30.000</span>
+                                <button class="btn-add" onclick="addToCart('f6', 'Pepes Ikan Mas', 30000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f7" data-name="Sayur Asem Sunda" data-price="18000">
+                        <div class="menu-info">
+                            <h4>Sayur Asem Sunda</h4>
+                            <p>Sayuran kuah asem yang segar, bening, dan memiliki rasa manis-asam yang khas.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 18.000</span>
+                                <button class="btn-add" onclick="addToCart('f7', 'Sayur Asem Sunda', 18000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f8" data-name="Soto Bandung" data-price="38000">
+                        <div class="menu-info">
+                            <h4>Soto Bandung</h4>
+                            <p>Soto daging sapi bening yang disajikan dengan irisan lobak dan kacang kedelai goreng.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 38.000</span>
+                                <button class="btn-add" onclick="addToCart('f8', 'Soto Bandung', 38000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f9" data-name="Empal Gepuk" data-price="32000">
+                        <div class="menu-info">
+                            <h4>Empal Gepuk</h4>
+                            <p>Daging sapi empuk yang dimasak dengan bumbu kelapa manis lalu digoreng sedikit kering.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 32.000</span>
+                                <button class="btn-add" onclick="addToCart('f9', 'Empal Gepuk', 32000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f10" data-name="Tumis Genjer Oncom" data-price="20000">
+                        <div class="menu-info">
+                            <h4>Tumis Genjer Oncom</h4>
+                            <p>Sayur genjer segar yang ditumis dengan bumbu pedas dan rempahan oncom gurih.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 20.000</span>
+                                <button class="btn-add" onclick="addToCart('f10', 'Tumis Genjer Oncom', 20000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f11" data-name="Lotek" data-price="22000">
+                        <div class="menu-info">
+                            <h4>Lotek</h4>
+                            <p>Sayuran rebus yang diulek langsung bersama bumbu kacang manis beraroma kencur kuat.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 22.000</span>
+                                <button class="btn-add" onclick="addToCart('f11', 'Lotek', 22000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f12" data-name="Sambal Goreng Ati" data-price="25000">
+                        <div class="menu-info">
+                            <h4>Sambal Goreng Ati</h4>
+                            <p>Ati dan ampela ayam dimasak balado pedas dengan potongan kentang dan petai harum.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 25.000</span>
+                                <button class="btn-add" onclick="addToCart('f12', 'Sambal Goreng Ati', 25000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f13" data-name="Urab Sayuran" data-price="18000">
+                        <div class="menu-info">
+                            <h4>Urab Sayuran</h4>
+                            <p>Aneka sayuran rebus yang dicampur dengan parutan kelapa muda berbumbu kencur pedas.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 18.000</span>
+                                <button class="btn-add" onclick="addToCart('f13', 'Urab Sayuran', 18000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f14" data-name="Tutug Oncom" data-price="25000">
+                        <div class="menu-info">
+                            <h4>Tutug Oncom (TO)</h4>
+                            <p>Nasi hangat diaduk dengan oncom bakar berbumbu kencur, disajikan bersama asin dan lalap.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 25.000</span>
+                                <button class="btn-add" onclick="addToCart('f14', 'Tutug Oncom', 25000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="f15" data-name="Bakakak Hayam Goreng" data-price="92000">
+                        <div class="menu-info">
+                            <h4>Bakakak Hayam Goreng</h4>
+                            <p>Ayam kampung utuh diungkep bumbu kuning lalu digoreng garing empuk khas parahyangan.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 92.000</span>
+                                <button class="btn-add" onclick="addToCart('f15', 'Bakakak Hayam Goreng', 92000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="menu-container" id="minuman">
+                <h3 class="menu-section-title">12 Jenis Minuman Segar & Tradisional</h3>
+                <div class="menu-grid" id="drink-container">
+                    <div class="menu-card" data-id="d1" data-name="Es Cendol Elizabeth" data-price="15000">
+                        <div class="menu-info">
+                            <h4>Es Cendol Elizabeth</h4>
+                            <p>Minuman manis legendaris dari tepung beras, santan gurih, nangka, dan gula merah asli.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 15.000</span>
+                                <button class="btn-add" onclick="addToCart('d1', 'Es Cendol Elizabeth', 15000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="d2" data-name="Es Goyobod" data-price="18000">
+                        <div class="menu-info">
+                            <h4>Es Goyobod</h4>
+                            <p>Minuman es khas Garut dengan adonan hunkwe kenyal, santan, susu, dan alpukat segar.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 18.000</span>
+                                <button class="btn-add" onclick="addToCart('d2', 'Es Goyobod', 18000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="d3" data-name="Bandrek Parahyangan" data-price="14000">
+                        <div class="menu-info">
+                            <h4>Bandrek Parahyangan</h4>
+                            <p>Minuman hangat tradisional dari rebusan jahe merah, gula aren, dan serutan kelapa muda.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 14.000</span>
+                                <button class="btn-add" onclick="addToCart('d3', 'Bandrek Parahyangan', 14000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="d4" data-name="Bajigur Asli" data-price="14000">
+                        <div class="menu-info">
+                            <h4>Bajigur Asli</h4>
+                            <p>Minuman hangat berbahan dasar santan encer, kopi asli, gula aren, dan kolang-kaling.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 14.000</span>
+                                <button class="btn-add" onclick="addToCart('d4', 'Bajigur Asli', 14000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="d5" data-name="Es Lilin Bandung" data-price="8000">
+                        <div class="menu-info">
+                            <h4>Es Lilin Bandung</h4>
+                            <p>Es krim jadul legendaris dengan varian rasa tradisional seperti kacang hijau atau ketan hitam.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 8.000</span>
+                                <button class="btn-add" onclick="addToCart('d5', 'Es Lilin Bandung', 8000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="d6" data-name="Es Kelapa Jeruk" data-price="20000">
+                        <div class="menu-info">
+                            <h4>Es Kelapa Jeruk</h4>
+                            <p>Perpaduan segar air kelapa muda alami, daging kelapa muda, dan perasan jeruk manis.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 20.000</span>
+                                <button class="btn-add" onclick="addToCart('d6', 'Es Kelapa Jeruk', 20000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="d7" data-name="Teh Tubruk Gula Batu" data-price="10000">
+                        <div class="menu-info">
+                            <h4>Teh Tubruk Gula Batu</h4>
+                            <p>Teh hitam wangi melati pekat diseduh di teko tanah liat dengan gula batu terpisah.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 10.000</span>
+                                <button class="btn-add" onclick="addToCart('d7', 'Teh Tubruk Gula Batu', 10000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="d8" data-name="Es Jeruk Peras" data-price="15000">
+                        <div class="menu-info">
+                            <h4>Es Jeruk Peras</h4>
+                            <p>Perasan jeruk murni asli tanpa pemanis buatan disajikan dingin segar.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 15.000</span>
+                                <button class="btn-add" onclick="addToCart('d8', 'Es Jeruk Peras', 15000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="d9" data-name="Jus Alpukat" data-price="22000">
+                        <div class="menu-info">
+                            <h4>Jus Alpukat</h4>
+                            <p>Jus alpukat mentega kental manis yang disajikan dengan hiasan saus cokelat lezat.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 22.000</span>
+                                <button class="btn-add" onclick="addToCart('d9', 'Jus Alpukat', 22000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="d10" data-name="Es Timun Serut" data-price="15000">
+                        <div class="menu-info">
+                            <h4>Es Timun Serut</h4>
+                            <p>Serutan timun segar dengan sirup vanila dan perasan jeruk nipis pelepas dahaga.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 15.000</span>
+                                <button class="btn-add" onclick="addToCart('d10', 'Es Timun Serut', 15000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="d11" data-name="Teh Tawar Hangat" data-price="3000">
+                        <div class="menu-info">
+                            <h4>Teh Tawar Hangat</h4>
+                            <p>Teh tawar hangat khas parahyangan pelengkap wajib setiap masakan sunda.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 3.000</span>
+                                <button class="btn-add" onclick="addToCart('d11', 'Teh Tawar Hangat', 3000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card" data-id="d12" data-name="Es Degan Madu" data-price="24000">
+                        <div class="menu-info">
+                            <h4>Es Degan Madu</h4>
+                            <p>Air kelapa muda murni yang dicampur dengan madu alami dan perasan lemon segar.</p>
+                            <div class="card-footer">
+                                <span class="price">Rp 24.000</span>
+                                <button class="btn-add" onclick="addToCart('d12', 'Es Degan Madu', 24000)">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h3>Keranjang Pesanan</h3>
+                <button class="close-cart" onclick="toggleCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items-container">
+                <p class="empty-msg">Keranjang Anda masih kosong.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="total-box">
+                    <span>Total:</span>
+                    <span id="cart-total">Rp 0</span>
+                </div>
+                
+                <div class="order-form">
+                    <input type="text" id="cust-name" placeholder="Nama Pemesan" required>
+                    <input type="text" id="cust-table" placeholder="Masukan Nomor Telepon/Nomor Meja" required>
+                </div>
+                <button class="btn-checkout" onclick="checkoutPesanan()">Selesaikan Pesanan</button>
+            </div>
+        </aside>
+    </main>
+
+    <div class="floating-cart-btn" onclick="toggleCart()">
+        🛒 <span id="floating-cart-count">0</span>
+    </div>
+
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <h3>🎉 Pesanan Berhasil Dibuat!</h3>
+            <div id="receipt-content"></div>
+            <button class="btn" onclick="closeModal()">Tutup & Pesan Baru</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Saung Parahyangan. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
